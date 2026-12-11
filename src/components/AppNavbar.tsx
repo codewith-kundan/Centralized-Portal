@@ -128,37 +128,35 @@ export function AppNavbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
-          solidHeader
-            ? 'border-b border-white/10 bg-[#101116]/94 py-3.5 shadow-xl shadow-black/25 backdrop-blur-md'
-            : 'border-b border-transparent bg-gradient-to-b from-[#101116]/70 via-[#101116]/25 to-transparent py-5'
-        }`}
-      >
+      <header className="fixed top-0 right-0 left-0 z-40 px-4 pt-3.5 sm:px-6 lg:px-8">
         <nav
           aria-label="Primary Navigation"
-          className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12"
+          className={`relative mx-auto flex max-w-[1360px] items-center justify-between rounded-full border px-4 py-2.5 transition-all duration-300 sm:px-6 ${
+            solidHeader
+              ? 'border-white/14 bg-[#0D0F14]/92 shadow-2xl shadow-black/50 backdrop-blur-xl'
+              : 'border-white/12 bg-[#0D0F14]/72 shadow-xl shadow-black/35 backdrop-blur-lg'
+          }`}
         >
           {/* Left: NIT Rourkela SAC / Campus Connect Brand */}
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="group flex items-center gap-3.5 focus:outline-none"
+            className="group flex items-center gap-3 focus:outline-none"
           >
             <SacCrest />
             <div className="flex flex-col">
-              <span className="text-[13px] font-bold tracking-[0.22em] text-white sm:text-sm">
+              <span className="text-[13px] font-bold tracking-[0.18em] text-white sm:text-sm">
                 CAMPUS CONNECT
               </span>
-              <span className="text-[10px] font-medium tracking-[0.16em] text-white/65 uppercase transition-colors group-hover:text-white/90">
+              <span className="text-[9px] font-medium tracking-[0.15em] text-white/60 uppercase transition-colors group-hover:text-white/90">
                 NIT Rourkela · SAC
               </span>
             </div>
           </Link>
 
-          {/* Center/Right: Desktop Navigation */}
-          <div className="hidden items-center gap-6 lg:flex" ref={dropdownRef}>
-            <ul className="flex items-center gap-5 xl:gap-6">
+          {/* Center: Floating Inner Pill Nav Links */}
+          <div className="hidden items-center lg:flex">
+            <ul className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1">
               {PUBLIC_NAV.map((item) => {
                 const isActive =
                   item.to === '/'
@@ -169,25 +167,22 @@ export function AppNavbar() {
                     <button
                       type="button"
                       onClick={() => handleNavLink(item.to)}
-                      className={`relative cursor-pointer py-1.5 text-[13px] font-medium tracking-[0.03em] transition-colors ${
-                        isActive ? 'text-white' : 'text-white/75 hover:text-white'
+                      className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
+                        isActive
+                          ? 'bg-white/12 text-white'
+                          : 'text-white/75 hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
                       {item.label}
-                      {isActive && (
-                        <motion.span
-                          layoutId="public-nav-underline"
-                          transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
-                          className="absolute right-0 -bottom-0.5 left-0 h-[2px] bg-[#B83B3B]"
-                        />
-                      )}
                     </button>
                   </li>
                 );
               })}
             </ul>
+          </div>
 
-            <span className="h-4 w-px bg-white/18" aria-hidden="true" />
+          {/* Right: Auth / Dashboard / Demo Switcher */}
+          <div className="hidden items-center gap-2.5 lg:flex" ref={dropdownRef}>
 
             {currentUser ? (
               <div className="flex items-center gap-2.5">
@@ -200,7 +195,7 @@ export function AppNavbar() {
                       setAccountOpen(false);
                     }}
                     aria-label="Open notifications"
-                    className="relative flex h-9 w-9 cursor-pointer items-center justify-center border border-white/20 bg-white/5 text-white transition-colors hover:border-white/50"
+                    className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-white/5 text-white transition-colors hover:border-white/50"
                   >
                     <Bell className="h-4 w-4" />
                     {unreadCount > 0 && (
@@ -276,7 +271,7 @@ export function AppNavbar() {
                 {/* Dashboard Button */}
                 <Link
                   to={dashboardRoute}
-                  className="inline-flex items-center gap-2 bg-[#922E32] px-3.5 py-2 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#B83B3B]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#B83B3B] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D4443C]"
                 >
                   <LayoutDashboard className="h-3.5 w-3.5" />
                   <span>Dashboard</span>
@@ -290,9 +285,9 @@ export function AppNavbar() {
                       setAccountOpen((v) => !v);
                       setNotifOpen(false);
                     }}
-                    className="flex cursor-pointer items-center gap-2 border border-white/20 bg-white/5 px-3 py-1.5 text-left transition-colors hover:border-white/50"
+                    className="flex cursor-pointer items-center gap-2 rounded-full border border-white/18 bg-white/5 py-1 pr-3 pl-1.5 text-left transition-colors hover:border-white/50"
                   >
-                    <span className="flex h-6 w-6 items-center justify-center bg-[#922E32] text-[10px] font-bold text-white">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#922E32] text-[10px] font-bold text-white">
                       {currentUser.avatarInitials}
                     </span>
                     <span className="max-w-[110px] truncate text-xs font-medium text-white">
@@ -369,16 +364,16 @@ export function AppNavbar() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-3">
                 <Link
                   to="/login"
-                  className="border border-white/30 bg-white/5 px-4 py-2 text-[11px] font-semibold tracking-[0.15em] text-white uppercase transition-colors hover:border-white hover:bg-white hover:text-[#101116]"
+                  className="px-3 py-1.5 text-[13px] font-medium text-white/80 transition-colors hover:text-white"
                 >
-                  Login
+                  Sign In
                 </Link>
                 <Link
                   to="/login?mode=start"
-                  className="bg-[#922E32] px-4 py-2 text-[11px] font-semibold tracking-[0.15em] text-white uppercase transition-colors hover:bg-[#B83B3B]"
+                  className="rounded-full bg-[#B83B3B] px-5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#D4443C]"
                 >
                   Get Started
                 </Link>
@@ -391,7 +386,7 @@ export function AppNavbar() {
             {currentUser && (
               <Link
                 to={dashboardRoute}
-                className="bg-[#922E32] px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-white uppercase"
+                className="rounded-full bg-[#B83B3B] px-3.5 py-1.5 text-[11px] font-semibold text-white"
               >
                 Dashboard
               </Link>
@@ -400,9 +395,9 @@ export function AppNavbar() {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center border border-white/25 bg-[#101116]/50 text-white"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/5 text-white"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </nav>
@@ -410,7 +405,7 @@ export function AppNavbar() {
         <motion.div
           aria-hidden="true"
           style={{ scaleX: scrollScaleX }}
-          className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-gradient-to-r from-[#922E32] via-[#B83B3B] to-[#E15858]"
+          className="pointer-events-none mx-auto mt-1.5 h-[2px] max-w-[1320px] origin-left rounded-full bg-gradient-to-r from-[#922E32] via-[#B83B3B] to-[#E04F44]"
         />
       </header>
 
