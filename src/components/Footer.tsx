@@ -30,33 +30,19 @@ export function Footer() {
 
   return (
     <footer id="contact" className="border-t border-white/10 bg-[#0B0C10] text-white">
-      {/* Minimalist Architectural Closing Band (Original NIT Rourkela Identity) */}
-      <div className="relative overflow-hidden border-b border-white/10 bg-[#0D0F14] py-20 sm:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)',
-            backgroundSize: '88px 88px',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#922E32]/20 blur-3xl"
-        />
-
+      {/* Clean Minimalist Closing Band */}
+      <div className="border-b border-white/10 bg-[#101116] py-20 sm:py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SECTION_VIEWPORT}
           transition={REVEAL_TRANSITION}
-          className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"
+          className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"
         >
           <div className="grid grid-cols-1 items-end gap-8 border-l-2 border-[#922E32] pl-6 lg:grid-cols-12 lg:pl-8">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[10px] font-semibold tracking-[0.22em] text-[#B83B3B] uppercase">
-                NIT Rourkela · 22.2530° N, 84.9016° E
+              <p className="text-[11px] font-semibold tracking-[0.22em] text-[#B83B3B] uppercase">
+                Student Activity Centre · NIT Rourkela
               </p>
               <h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
                 Every Society. Every Event.
