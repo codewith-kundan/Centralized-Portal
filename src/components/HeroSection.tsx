@@ -1,14 +1,21 @@
 import { useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown, MapPin } from 'lucide-react';
 import { CAMPUS_MEDIA } from '../assets/media';
-import { ImagePanels } from './ImagePanels';
+import { usePlatform } from '../context/PlatformContext';
+import { getEventLifecycle } from '../utils/permissions';
 import { EASE_EDITORIAL } from './motion';
+import { SocietySpotlightDeck, type SocietyHighlight } from './SocietySpotlightDeck';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onSelectSociety?: (society: SocietyHighlight) => void;
+}
+
+export function HeroSection({ onSelectSociety }: HeroSectionProps) {
   const heroRef = useRef<HTMLElement>(null);
   const navigate = useNavigate();
+  const { state } = usePlatform();
   const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -16,8 +23,16 @@ export function HeroSection() {
     offset: ['start start', 'end start'],
   });
 
-  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const panelParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '10%']);
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.09]);
+
+  const clubCount = state.clubs.filter((c) => c.isVisible).length;
+  const openInductionCount = state.clubs.filter(
+    (c) => c.isVisible && c.inductionStatus === 'OPEN'
+  ).length;
+  const upcomingEventCount = state.events.filter(
+    (e) => getEventLifecycle(e) !== 'Completed'
+  ).length;
 
   const scrollTo = (id: string, fallbackRoute?: string) => {
     const el = document.getElementById(id);
@@ -28,131 +43,190 @@ export function HeroSection() {
     }
   };
 
+  const handleSocietyClick = (society: SocietyHighlight) => {
+    if (onSelectSociety) {
+      onSelectSociety(society);
+    } else {
+      scrollTo('clubs', '/clubs');
+    }
+  };
+
   return (
     <section
       id="home"
       ref={heroRef}
-      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#101116] lg:h-[100svh] lg:min-h-[700px] lg:max-h-[1020px]"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#0D0F14] lg:min-h-[760px]"
     >
-      {/* Left-side Full-Bleed Campus Architecture Photography + Rich SAC Burgundy Overlay */}
-      <div className="pointer-events-none absolute inset-0 lg:w-[68vw]">
+      {/* Full-Bleed Real NIT Rourkela Main Building Architectural Backdrop */}
+      <div className="pointer-events-none absolute inset-0">
         <motion.img
-          src={CAMPUS_MEDIA.heroCampus}
-          alt="Indian college campus Student Activity Centre architecture"
-          style={{ y: prefersReducedMotion ? '0%' : bgParallaxY }}
-          className="h-[115%] w-full -translate-y-[5%] object-cover object-center"
+          src={CAMPUS_MEDIA.nitrMainBuilding}
+          alt="National Institute of Technology Rourkela Main Building"
+          style={{
+            y: prefersReducedMotion ? '0%' : bgParallaxY,
+            scale: prefersReducedMotion ? 1 : bgScale,
+          }}
+          className="h-[112%] w-full -translate-y-[4%] object-cover object-[50%_46%]"
         />
 
-        {/* Deep burgundy + charcoal translucent architectural glaze matching SAC aesthetic */}
+        {/* Refined Obsidian Editorial Scrim — Preserves Iconic NIT Rourkela Maroon Center Tower Visibility */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(115deg, rgba(16, 17, 22, 0.72) 0%, rgba(146, 46, 50, 0.78) 46%, rgba(146, 46, 50, 0.64) 100%)',
+              'linear-gradient(102deg, rgba(13, 15, 20, 0.92) 0%, rgba(13, 15, 20, 0.72) 44%, rgba(13, 15, 20, 0.48) 65%, rgba(13, 15, 20, 0.82) 100%)',
           }}
         />
 
-        {/* Subtle vertical contrast vignette for crisp top navbar & editorial text readability */}
+        {/* Top & Bottom Contrast Vignette */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(16, 17, 22, 0.58) 0%, rgba(16, 17, 22, 0.14) 28%, rgba(16, 17, 22, 0.2) 72%, rgba(16, 17, 22, 0.68) 100%)',
+              'linear-gradient(180deg, rgba(13, 15, 20, 0.72) 0%, rgba(13, 15, 20, 0.14) 30%, rgba(13, 15, 20, 0.25) 72%, rgba(13, 15, 20, 0.95) 100%)',
+          }}
+        />
+
+        {/* Subtle Architectural Grid Hairlines */}
+        <div
+          className="absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)',
+            backgroundSize: '120px 120px',
           }}
         />
       </div>
 
-      {/* Main Editorial Left Content (55-60% visual territory, clean spacing from diagonal blades) */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pt-28 pb-6 sm:px-8 lg:px-12 lg:pt-24 lg:pb-16">
-        <div className="w-full max-w-xl lg:w-[50vw] lg:max-w-[680px]">
-          {/* Subtle Institutional Eyebrow */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05, ease: EASE_EDITORIAL }}
-            className="mb-6 flex items-center gap-3"
-          >
-            <span className="h-[2px] w-8 bg-white/85" aria-hidden="true" />
-            <span className="text-[11px] font-semibold tracking-[0.24em] text-white/85 uppercase">
-              NIT Rourkela · Student Activity Centre
-            </span>
-          </motion.div>
-
-          {/* Editorial Display Headline */}
-          <motion.h1
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.14, ease: EASE_EDITORIAL }}
-            className="text-[2.6rem] font-semibold leading-[1.06] tracking-[-0.032em] text-white sm:text-5xl lg:text-[3.45rem] xl:text-[4.15rem]"
-          >
-            <span className="block sm:whitespace-nowrap">One Campus.</span>
-            <span className="block text-white/95">Every Opportunity.</span>
-          </motion.h1>
-
-          {/* Supporting Copy */}
-          <motion.p
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.26, ease: EASE_EDITORIAL }}
-            className="mt-6 max-w-lg text-base font-normal leading-relaxed text-white/85 sm:text-lg"
-          >
-            Campus Connect unifies every NIT Rourkela club, society, event, induction, and member
-            workspace—replacing scattered WhatsApp groups and links with one connected platform.
-          </motion.p>
-
-          {/* Dual Editorial CTAs */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.36, ease: EASE_EDITORIAL }}
-            className="mt-9 flex flex-wrap items-center gap-4"
-          >
-            <button
-              type="button"
-              onClick={() => scrollTo('clubs', '/clubs')}
-              className="group inline-flex cursor-pointer items-center gap-3 bg-white px-7 py-4 text-xs font-semibold tracking-[0.18em] text-[#101116] uppercase transition-all duration-300 hover:bg-[#101116] hover:text-white"
+      {/* Main Two-Column Original Editorial Split */}
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pt-28 pb-10 sm:px-8 lg:px-12 lg:pt-32 lg:pb-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Editorial Identity Column */}
+          <div className="lg:col-span-6">
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.05, ease: EASE_EDITORIAL }}
+              className="mb-6 inline-flex items-center gap-2.5 border border-white/18 bg-[#0D0F14]/65 px-3.5 py-1.5 backdrop-blur-sm"
             >
-              <span>Explore Clubs</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
+              <MapPin className="h-3.5 w-3.5 text-[#B83B3B]" />
+              <span className="text-[10px] font-semibold tracking-[0.22em] text-white/90 uppercase">
+                NIT Rourkela · Student Activity Centre
+              </span>
+            </motion.div>
 
-            <button
-              type="button"
-              onClick={() => scrollTo('events', '/events')}
-              className="group inline-flex cursor-pointer items-center gap-3 border border-white/55 bg-[#101116]/25 px-7 py-4 text-xs font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-xs transition-all duration-300 hover:border-white hover:bg-white/15"
+            <motion.h1
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.14, ease: EASE_EDITORIAL }}
+              className="text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.65rem] xl:text-[4.25rem]"
             >
-              <span>Explore Events</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
-          </motion.div>
+              <span className="block">One Campus.</span>
+              <span className="mt-1 block text-white/95">
+                Every{' '}
+                <span className="relative inline-block">
+                  Opportunity.
+                  <motion.span
+                    initial={prefersReducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.7, delay: 0.55, ease: EASE_EDITORIAL }}
+                    style={{ originX: 0 }}
+                    className="absolute right-0 -bottom-1 left-0 h-[3px] bg-[#B83B3B]"
+                  />
+                </span>
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.24, ease: EASE_EDITORIAL }}
+              className="mt-7 max-w-lg text-base font-normal leading-relaxed text-white/85 sm:text-lg"
+            >
+              Campus Connect unifies NIT Rourkela&apos;s clubs, societies, events, inductions, and
+              private member workspaces—replacing scattered WhatsApp groups and links with one calm,
+              connected platform.
+            </motion.p>
+
+            {/* Dual Editorial CTAs */}
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.34, ease: EASE_EDITORIAL }}
+              className="mt-9 flex flex-wrap items-center gap-3.5"
+            >
+              <button
+                type="button"
+                onClick={() => scrollTo('clubs', '/clubs')}
+                className="group inline-flex cursor-pointer items-center gap-3 bg-[#922E32] px-7 py-4 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-all duration-300 hover:bg-[#B83B3B]"
+              >
+                <span>Find Your Clubs</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollTo('events', '/events')}
+                className="group inline-flex cursor-pointer items-center gap-3 border border-white/35 bg-[#0D0F14]/55 px-7 py-4 text-xs font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white hover:text-[#101116]"
+              >
+                <span>Upcoming Events</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </button>
+            </motion.div>
+
+            {/* Live Platform Pulse Strip (Real Dynamic Counts from Live Shared State) */}
+            <motion.div
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.44, ease: EASE_EDITORIAL }}
+              className="mt-10 grid max-w-md grid-cols-3 divide-x divide-white/15 border border-white/15 bg-[#0D0F14]/65 backdrop-blur-sm"
+            >
+              <div className="px-4 py-3">
+                <p className="text-xl font-semibold text-white">{clubCount}</p>
+                <p className="mt-0.5 text-[10px] font-medium tracking-[0.14em] text-white/65 uppercase">
+                  Active Clubs
+                </p>
+              </div>
+              <div className="px-4 py-3">
+                <p className="text-xl font-semibold text-emerald-400">{openInductionCount}</p>
+                <p className="mt-0.5 text-[10px] font-medium tracking-[0.14em] text-white/65 uppercase">
+                  Open Inductions
+                </p>
+              </div>
+              <div className="px-4 py-3">
+                <p className="text-xl font-semibold text-white">{upcomingEventCount}</p>
+                <p className="mt-0.5 text-[10px] font-medium tracking-[0.14em] text-white/65 uppercase">
+                  Live Events
+                </p>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Original 4-Society Interactive Architectural Showcase */}
+          <div className="lg:col-span-6">
+            <SocietySpotlightDeck onSelectSociety={handleSocietyClick} />
+          </div>
         </div>
       </div>
 
-      {/* Right Side: 4 Tall Overlapping Diagonal Photographic Panels */}
-      <ImagePanels parallaxY={panelParallaxY} />
+      {/* Bottom Architectural Location Bar + Scroll Indicator */}
+      <div className="relative z-20 border-t border-white/12 bg-[#0D0F14]/70 backdrop-blur-xs">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
+          <button
+            type="button"
+            onClick={() => scrollTo('about')}
+            aria-label="Scroll to About section"
+            className="group inline-flex cursor-pointer items-center gap-2.5 text-[11px] font-medium tracking-[0.2em] text-white/75 uppercase transition-colors hover:text-white"
+          >
+            <ChevronDown className="h-3.5 w-3.5 text-[#B83B3B] transition-transform duration-300 group-hover:translate-y-0.5" />
+            <span>Scroll to explore campus</span>
+          </button>
 
-      {/* Subtle Animated Scroll Indicator */}
-      <motion.button
-        type="button"
-        onClick={() => scrollTo('about')}
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.75, duration: 0.6 }}
-        aria-label="Scroll to About section"
-        className="group absolute bottom-7 left-5 z-20 hidden cursor-pointer items-center gap-3 text-white/75 transition-colors hover:text-white sm:left-8 lg:left-12 lg:inline-flex"
-      >
-        <span className="relative flex h-9 w-5 items-start justify-center border border-white/40 pt-1.5">
-          <motion.span
-            animate={prefersReducedMotion ? undefined : { y: [0, 12, 0], opacity: [1, 0.25, 1] }}
-            transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
-            className="h-2 w-[2px] bg-white"
-          />
-        </span>
-        <span className="text-[11px] font-medium tracking-[0.2em] uppercase">
-          Scroll to explore
-        </span>
-        <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
-      </motion.button>
+          <p className="hidden font-mono text-[10px] tracking-[0.18em] text-white/55 uppercase sm:block">
+            Main Academic Building · Rourkela, Odisha · 22.2530° N, 84.9016° E
+          </p>
+        </div>
+      </div>
     </section>
   );
 }

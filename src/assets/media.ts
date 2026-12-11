@@ -4,6 +4,12 @@
  * without modifying component code.
  */
 
+import nitrMainBuilding from './images/nitr-main-building.jpg';
+import nitrArchGateway from './images/nitr-arch-gateway.jpg';
+import societyCardTechnical from './images/society-card-technical.jpg';
+import societyCardCultural from './images/society-card-cultural.jpg';
+import societyCardFilmMusic from './images/society-card-film-music.jpg';
+import societyCardSports from './images/society-card-sports.jpg';
 import heroCampus from './images/hero-campus.jpg';
 import heroTechfest from './images/hero-techfest.jpg';
 import heroSports from './images/hero-sports.jpg';
@@ -20,6 +26,12 @@ import campusBasketball from './images/campus-basketball.jpg';
 import campusTwilight from './images/campus-twilight.jpg';
 
 export const CAMPUS_MEDIA = {
+  nitrMainBuilding,
+  nitrArchGateway,
+  societyCardTechnical,
+  societyCardCultural,
+  societyCardFilmMusic,
+  societyCardSports,
   heroCampus,
   heroTechfest,
   heroSports,

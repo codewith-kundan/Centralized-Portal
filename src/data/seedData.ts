@@ -234,7 +234,7 @@ export function createInitialPlatformState(): PlatformState {
           'Classical Indian traditions, folk choreography, street styles, and high-energy fest stage productions.',
         fullDescription:
           'Dance Club unites classical dancers, contemporary choreographers, and hip-hop crews rehearsing year-round for campus cultural nights, inter-collegiate stages, and workshop intensives.',
-        banner: CAMPUS_MEDIA.heroDance,
+        banner: CAMPUS_MEDIA.societyCardCultural,
         activities: [
           'Classical & Folk Choreography Labs',
           'Contemporary & Street Dance Jam Circles',
@@ -361,7 +361,7 @@ export function createInitialPlatformState(): PlatformState {
           'Hindustani & Carnatic classical recitals, indie acoustic ensembles, live sound production, and jam nights.',
         fullDescription:
           'Music Club brings vocalists, classical instrumentalists, and contemporary bands together at the SAC Music Room for regular riyaz, collaborative arrangements, and auditorium performances.',
-        banner: CAMPUS_MEDIA.heroCultural,
+        banner: CAMPUS_MEDIA.societyCardFilmMusic,
         activities: [
           'Classical Vocal & Bansuri Recitals',
           'Acoustic & Indie Ensemble Rehearsals',
@@ -455,7 +455,7 @@ export function createInitialPlatformState(): PlatformState {
           'Umbrella coordination across technical guilds, flagship tech-fest showcases, and interdisciplinary symposiums.',
         fullDescription:
           'Technical Society coordinates NIT Rourkela’s technical club ecosystem—spanning ~48 specialized engineering circles—promoting equal visibility, shared lab resources, and campus-wide technical events.',
-        banner: CAMPUS_MEDIA.heroTechfest,
+        banner: CAMPUS_MEDIA.societyCardTechnical,
         activities: [
           'Inter-Club Technical Symposiums',
           'Innovision Flagship Fest Coordination',
@@ -683,7 +683,7 @@ export function createInitialPlatformState(): PlatformState {
         id: 'ind-dance',
         clubId: 'club-dance',
         title: 'Dance Club Stage & Choreography Auditions',
-        banner: CAMPUS_MEDIA.heroDance,
+        banner: CAMPUS_MEDIA.societyCardCultural,
         intro:
           'Live studio auditions for classical, folk, contemporary, and street dance styles ahead of festival season.',
         eligibility: 'All Registered NITR Students',
@@ -707,7 +707,7 @@ export function createInitialPlatformState(): PlatformState {
         id: 'ind-music',
         clubId: 'club-music',
         title: 'Music Club Vocal & Instrumental Auditions',
-        banner: CAMPUS_MEDIA.heroCultural,
+        banner: CAMPUS_MEDIA.societyCardFilmMusic,
         intro:
           'Current audition cycle is closed; watch announcements for the next semester recruitment window.',
         eligibility: 'All Students with Vocal or Instrumental Practice',
@@ -896,7 +896,7 @@ export function createInitialPlatformState(): PlatformState {
         clubId: 'club-music',
         title: 'Raga & Rhythm: Classical Evening Recital',
         category: 'Cultural',
-        poster: CAMPUS_MEDIA.heroCultural,
+        poster: CAMPUS_MEDIA.societyCardFilmMusic,
         shortDescription:
           'An intimate auditorium showcase of bansuri, sitar, classical vocals, and Odissi dance ensembles.',
         fullDescription:
@@ -1198,7 +1198,7 @@ export function createInitialPlatformState(): PlatformState {
           'Joint choreography showcase featuring Odissi, folk, and contemporary ensembles performed to a packed campus audience.',
         category: 'Cultural',
         date: isoDaysOffset(-15),
-        image: CAMPUS_MEDIA.heroDance,
+        image: CAMPUS_MEDIA.societyCardCultural,
       },
       {
         id: 'ach-3',

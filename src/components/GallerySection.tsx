@@ -10,12 +10,12 @@ import { EASE_EDITORIAL, REVEAL_TRANSITION, SECTION_VIEWPORT } from './motion';
 
 const GALLERY_TABS: GalleryCategory[] = [
   'All',
-  'Festivals',
+  'Campus',
+  'Technical',
   'Cultural',
+  'Film & Music',
   'Sports',
   'Workshops',
-  'Hackathons',
-  'Campus',
 ];
 
 export function GallerySection() {

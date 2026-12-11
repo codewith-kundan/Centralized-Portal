@@ -19,6 +19,7 @@ import { Footer } from '../components/Footer';
 import { GallerySection } from '../components/GallerySection';
 import { HeroSection } from '../components/HeroSection';
 import { InductionApplyModal } from '../components/InductionApplyModal';
+import type { SocietyHighlight } from '../components/SocietySpotlightDeck';
 import { DarkStatusBadge, StatusBadge } from '../components/StatusBadge';
 import {
   EASE_EDITORIAL,
@@ -28,7 +29,7 @@ import {
   STAGGER_ITEM,
 } from '../components/motion';
 import { usePlatform } from '../context/PlatformContext';
-import type { Club, InductionCampaign, PlatformEvent } from '../types/platform';
+import type { Club, InductionCampaign, PlatformEvent, SocietyCategory } from '../types/platform';
 import { formatIsoDate, formatTimeAgo, getEventLifecycle } from '../utils/permissions';
 
 export function LandingPage() {
@@ -40,6 +41,11 @@ export function LandingPage() {
   const [applyTarget, setApplyTarget] = useState<{
     club: Club;
     induction: InductionCampaign;
+  } | null>(null);
+  const [clubPreset, setClubPreset] = useState<{
+    category: 'All' | SocietyCategory;
+    interest?: string;
+    nonce: number;
   } | null>(null);
 
   const visibleClubCount = useMemo(
@@ -55,6 +61,8 @@ export function LandingPage() {
         .slice(0, 3),
     [state.events]
   );
+
+  const [leadEvent, ...secondaryEvents] = upcomingEvents;
 
   const liveInductions = useMemo(
     () =>
@@ -90,19 +98,36 @@ export function LandingPage() {
     setApplyTarget({ club, induction });
   };
 
+  const handleHeroSocietySelect = (society: SocietyHighlight) => {
+    setClubPreset({
+      category: society.filterCategory,
+      interest: society.filterInterest,
+      nonce: Date.now(),
+    });
+    document.getElementById('clubs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleEventRegisterClick = (ev: PlatformEvent) => {
+    if (!currentUser) {
+      navigate(`/login?redirect=${encodeURIComponent(`/events?register=${ev.id}`)}`);
+      return;
+    }
+    setRegisterEvent(ev);
+  };
+
   return (
-    <div className="min-h-screen bg-[#101116] text-white">
+    <div className="min-h-screen bg-[#0D0F14] text-white">
       <AppNavbar />
 
       <main>
-        {/* 1. Dramatic SAC-Inspired Photographic Hero */}
-        <HeroSection />
+        {/* 1. Original NIT Rourkela Main Building Hero + 4-Society Interactive Showcase */}
+        <HeroSection onSelectSociety={handleHeroSocietySelect} />
 
-        {/* 2. About Campus Connect (Why We Built It) */}
+        {/* 2. Redesigned Swiss Editorial About Split */}
         <AboutSection />
 
         {/* 3. Unified Clubs & Societies Finder — Smart Interest & Category Filters */}
-        <section id="clubs" className="bg-[#F3F4F6] text-[#101116]">
+        <section id="clubs" className="border-t border-[#101116]/10 bg-[#F4F3EF] text-[#101116]">
           <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
             <motion.div
               initial={{ opacity: 0, y: 22 }}
@@ -152,13 +177,14 @@ export function LandingPage() {
             >
               <ClubFinderDirectory
                 defaultLimit={5}
+                externalPreset={clubPreset}
                 onApply={(c, ind) => setApplyTarget({ club: c, induction: ind })}
               />
             </motion.div>
           </div>
         </section>
 
-        {/* 4. Upcoming Events (Live Shared State — Chronological) */}
+        {/* 4. Redesigned Magazine Events Spotlight (Lead Split Card + Secondary Grid) */}
         <section id="events" className="bg-white text-[#101116]">
           <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
             <motion.div
@@ -200,101 +226,172 @@ export function LandingPage() {
               </Link>
             </motion.div>
 
-            <motion.div
-              variants={STAGGER_CONTAINER}
-              initial="hidden"
-              whileInView="visible"
-              viewport={SECTION_VIEWPORT}
-              className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-3"
-            >
-              {upcomingEvents.map((ev) => {
-                const club = state.clubs.find((c) => c.id === ev.clubId);
-                return (
-                  <motion.article
-                    key={ev.id}
-                    variants={STAGGER_ITEM}
-                    whileHover={{ y: -5 }}
-                    transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                    className="group flex flex-col overflow-hidden border border-[#101116]/12 bg-white transition-colors duration-300 hover:border-[#922E32]/65 hover:shadow-xl hover:shadow-black/8"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#101116]">
-                      <img
-                        src={ev.poster}
-                        alt={ev.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#101116]/82 via-transparent to-transparent" />
-                      <div className="absolute top-3 right-3 left-3 flex items-center justify-between">
-                        <span className="bg-[#101116]/80 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-xs">
-                          {ev.category}
-                        </span>
-                        <StatusBadge value={ev.registrationOpen ? 'OPEN' : 'CLOSED'} />
+            {/* Lead Featured Event — Editorial 12-Column Horizontal Split */}
+            {leadEvent && (() => {
+              const leadClub = state.clubs.find((c) => c.id === leadEvent.clubId);
+              return (
+                <motion.article
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={SECTION_VIEWPORT}
+                  transition={REVEAL_TRANSITION}
+                  className="group mt-10 grid grid-cols-1 overflow-hidden border border-[#101116]/14 bg-[#F8F7F4] transition-colors hover:border-[#922E32]/65 lg:grid-cols-12"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#101116] lg:col-span-7 lg:aspect-auto lg:h-[390px]">
+                    <img
+                      src={leadEvent.poster}
+                      alt={leadEvent.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F14]/80 via-transparent to-transparent" />
+                    <div className="absolute top-4 left-4 flex items-center gap-2">
+                      <span className="bg-[#922E32] px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-white uppercase">
+                        Next Up on Campus
+                      </span>
+                      <span className="bg-[#0D0F14]/80 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-xs">
+                        {leadEvent.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-semibold tracking-[0.16em] text-[#922E32] uppercase">
+                          {leadClub?.name ?? 'NITR Club'}
+                        </p>
+                        <StatusBadge value={leadEvent.registrationOpen ? 'OPEN' : 'CLOSED'} />
                       </div>
-                      <div className="absolute bottom-3 left-3.5 flex items-center gap-1.5 text-xs font-medium text-white">
-                        <Calendar className="h-3.5 w-3.5 text-[#B83B3B]" />
-                        <span>{formatIsoDate(ev.date)}</span>
+
+                      <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-tight text-[#101116] sm:text-[1.75rem]">
+                        {leadEvent.title}
+                      </h3>
+
+                      <p className="mt-3 text-sm leading-relaxed text-[#4B5563]">
+                        {leadEvent.shortDescription}
+                      </p>
+
+                      <div className="mt-6 space-y-2 border-t border-[#101116]/10 pt-5 text-xs text-[#374151]">
+                        <p className="flex items-center gap-2.5 font-medium text-[#101116]">
+                          <Calendar className="h-3.5 w-3.5 text-[#922E32]" />
+                          <span>{formatIsoDate(leadEvent.date)}</span>
+                        </p>
+                        <p className="flex items-center gap-2.5">
+                          <Clock className="h-3.5 w-3.5 text-[#922E32]" />
+                          <span>{leadEvent.time}</span>
+                        </p>
+                        <p className="flex items-center gap-2.5">
+                          <MapPin className="h-3.5 w-3.5 text-[#922E32]" />
+                          <span>{leadEvent.venue}</span>
+                        </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <p className="text-[11px] font-semibold tracking-[0.14em] text-[#922E32] uppercase">
-                          {club?.name ?? 'NITR Club'}
-                        </p>
-                        <h3 className="mt-1.5 text-lg font-semibold leading-snug text-[#101116] transition-colors group-hover:text-[#922E32]">
-                          {ev.title}
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-[#4B5563]">
-                          {ev.shortDescription}
-                        </p>
-                        <div className="mt-4 space-y-1.5 border-t border-[#101116]/10 pt-3.5 text-xs text-[#374151]">
-                          <p className="flex items-center gap-2">
-                            <Clock className="h-3.5 w-3.5 text-[#922E32]" />
-                            <span>{ev.time}</span>
-                          </p>
-                          <p className="flex items-center gap-2">
-                            <MapPin className="h-3.5 w-3.5 text-[#922E32]" />
-                            <span>{ev.venue}</span>
-                          </p>
+                    <div className="mt-7 grid grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setDetailEvent(leadEvent)}
+                        className="cursor-pointer border border-[#101116]/25 bg-white py-3 text-[11px] font-semibold tracking-[0.14em] text-[#101116] uppercase transition-colors hover:border-[#101116]"
+                      >
+                        View Details
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleEventRegisterClick(leadEvent)}
+                        className="cursor-pointer bg-[#922E32] py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#B83B3B]"
+                      >
+                        Register Now
+                      </button>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })()}
+
+            {/* Secondary Upcoming Events — Crisp 2-Column Editorial Row */}
+            {secondaryEvents.length > 0 && (
+              <motion.div
+                variants={STAGGER_CONTAINER}
+                initial="hidden"
+                whileInView="visible"
+                viewport={SECTION_VIEWPORT}
+                className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2"
+              >
+                {secondaryEvents.map((ev) => {
+                  const club = state.clubs.find((c) => c.id === ev.clubId);
+                  return (
+                    <motion.article
+                      key={ev.id}
+                      variants={STAGGER_ITEM}
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+                      className="group grid grid-cols-1 overflow-hidden border border-[#101116]/12 bg-white transition-colors hover:border-[#922E32]/65 hover:shadow-lg hover:shadow-black/5 sm:grid-cols-12"
+                    >
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#101116] sm:col-span-5 sm:aspect-auto">
+                        <img
+                          src={ev.poster}
+                          alt={ev.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0F14]/80 via-transparent to-transparent" />
+                        <div className="absolute bottom-3 left-3 flex items-center gap-1.5 text-[11px] font-medium text-white">
+                          <Calendar className="h-3 w-3 text-[#B83B3B]" />
+                          <span>{formatIsoDate(ev.date)}</span>
                         </div>
                       </div>
 
-                      <div className="mt-5 grid grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setDetailEvent(ev)}
-                          className="cursor-pointer border border-[#101116]/25 py-2.5 text-[11px] font-semibold tracking-[0.14em] text-[#101116] uppercase transition-colors hover:border-[#101116] hover:bg-[#F3F4F6]"
-                        >
-                          View Details
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (!currentUser) {
-                              navigate(
-                                `/login?redirect=${encodeURIComponent(`/events?register=${ev.id}`)}`
-                              );
-                              return;
-                            }
-                            setRegisterEvent(ev);
-                          }}
-                          className="cursor-pointer bg-[#922E32] py-2.5 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#B83B3B]"
-                        >
-                          Register Now
-                        </button>
+                      <div className="flex flex-col justify-between p-6 sm:col-span-7">
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-[10px] font-semibold tracking-[0.14em] text-[#922E32] uppercase">
+                              {club?.name ?? 'NITR Club'}
+                            </p>
+                            <StatusBadge value={ev.registrationOpen ? 'OPEN' : 'CLOSED'} />
+                          </div>
+                          <h3 className="mt-1.5 text-lg font-semibold leading-snug text-[#101116] transition-colors group-hover:text-[#922E32]">
+                            {ev.title}
+                          </h3>
+                          <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
+                            {ev.shortDescription}
+                          </p>
+                          <p className="mt-3 flex items-center gap-1.5 text-[11px] text-[#374151]">
+                            <MapPin className="h-3 w-3 text-[#922E32]" />
+                            <span>
+                              {ev.venue} · {ev.time}
+                            </span>
+                          </p>
+                        </div>
+
+                        <div className="mt-5 grid grid-cols-2 gap-2.5">
+                          <button
+                            type="button"
+                            onClick={() => setDetailEvent(ev)}
+                            className="cursor-pointer border border-[#101116]/25 py-2 text-[10px] font-semibold tracking-[0.14em] text-[#101116] uppercase transition-colors hover:border-[#101116] hover:bg-[#F3F4F6]"
+                          >
+                            View Details
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleEventRegisterClick(ev)}
+                            className="cursor-pointer bg-[#922E32] py-2 text-[10px] font-semibold tracking-[0.14em] text-white uppercase transition-colors hover:bg-[#B83B3B]"
+                          >
+                            Register Now
+                          </button>
+                        </div>
                       </div>
-                    </div>
-                  </motion.article>
-                );
-              })}
-            </motion.div>
+                    </motion.article>
+                  );
+                })}
+              </motion.div>
+            )}
           </div>
         </section>
 
         {/* 5. Inductions Section — Immediately After Events with Distinct Dark Identity */}
-        <section id="inductions" className="relative border-y border-white/10 bg-[#101116] text-white">
-          <div className="h-1 w-full bg-gradient-to-r from-[#922E32] via-[#B83B3B] to-[#101116]" />
+        <section id="inductions" className="relative border-y border-white/10 bg-[#0D0F14] text-white">
+          <div className="h-1 w-full bg-gradient-to-r from-[#922E32] via-[#B83B3B] to-[#0D0F14]" />
           <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
             <motion.div
               initial={{ opacity: 0, y: 22 }}
@@ -354,7 +451,7 @@ export function LandingPage() {
                     variants={STAGGER_ITEM}
                     whileHover={{ y: -4 }}
                     transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                    className="group relative flex flex-col justify-between overflow-hidden border border-white/12 bg-[#161820] p-6 transition-colors duration-300 hover:border-[#922E32]"
+                    className="group relative flex flex-col justify-between overflow-hidden border border-white/12 bg-[#141720] p-6 transition-colors duration-300 hover:border-[#922E32]"
                   >
                     <span
                       className="pointer-events-none absolute top-0 right-0 left-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#922E32] to-[#B83B3B] transition-transform duration-500 group-hover:scale-x-100"
@@ -484,7 +581,7 @@ export function LandingPage() {
                     variants={STAGGER_ITEM}
                     whileHover={{ x: 4 }}
                     transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-                    className="border border-[#101116]/12 border-l-2 border-l-[#922E32] bg-[#F3F4F6]/65 p-5 transition-colors hover:bg-[#F3F4F6]"
+                    className="border border-[#101116]/12 border-l-2 border-l-[#922E32] bg-[#F8F7F4] p-5 transition-colors hover:bg-[#F4F3EF]"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <StatusBadge value={ann.category} />

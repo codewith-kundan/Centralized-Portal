@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from 'lucide-react';
-import { CAMPUS_MEDIA } from '../assets/media';
 import { Modal } from './Modal';
 import { REVEAL_TRANSITION, SECTION_VIEWPORT } from './motion';
 
@@ -15,13 +14,6 @@ const QUICK_LINKS = [
   { to: '/inductions', label: 'Inductions' },
   { to: '/announcements', label: 'Announcements' },
   { to: '/login', label: 'Portal Login' },
-];
-
-const AMBIENT_COLLAGE = [
-  { src: CAMPUS_MEDIA.eventConcert, className: 'top-8 left-[3%] w-44 sm:w-56 opacity-40' },
-  { src: CAMPUS_MEDIA.heroSports, className: 'top-6 right-[4%] w-40 sm:w-52 opacity-40' },
-  { src: CAMPUS_MEDIA.eventWorkshop, className: 'bottom-8 left-[8%] w-40 sm:w-52 opacity-35' },
-  { src: CAMPUS_MEDIA.campusBasketball, className: 'bottom-8 right-[7%] w-44 sm:w-56 opacity-40' },
 ];
 
 export function Footer() {
@@ -38,64 +30,64 @@ export function Footer() {
 
   return (
     <footer id="contact" className="border-t border-white/10 bg-[#0B0C10] text-white">
-      {/* Dark Atmospheric Editorial Closing Strip (inspired by modern campus photo storytelling) */}
-      <div className="relative overflow-hidden border-b border-white/10 bg-[#101116] py-24 sm:py-28">
-        {/* Subtle low-key atmospheric campus frames in background */}
-        <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
-          {AMBIENT_COLLAGE.map((item, i) => (
-            <div
-              key={i}
-              className={`absolute overflow-hidden border border-white/10 ${item.className}`}
-            >
-              <img
-                src={item.src}
-                alt=""
-                loading="lazy"
-                className="aspect-[16/10] w-full object-cover grayscale-[20%]"
-              />
-            </div>
-          ))}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,17,22,0.72)_0%,rgba(16,17,22,0.58)_55%,rgba(16,17,22,0.88)_100%)]" />
-        </div>
+      {/* Minimalist Architectural Closing Band (Original NIT Rourkela Identity) */}
+      <div className="relative overflow-hidden border-b border-white/10 bg-[#0D0F14] py-20 sm:py-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)',
+            backgroundSize: '88px 88px',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-[#922E32]/20 blur-3xl"
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={SECTION_VIEWPORT}
           transition={REVEAL_TRANSITION}
-          className="relative z-10 mx-auto max-w-3xl px-5 text-center sm:px-8"
+          className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"
         >
-          <p className="text-[11px] font-semibold tracking-[0.24em] text-[#B83B3B] uppercase">
-            Student Activity Centre • Unified Campus Ecosystem
-          </p>
-          <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.025em] text-white sm:text-5xl">
-            Ready to Transform Your{' '}
-            <span className="text-[#B83B3B]">Campus</span> Experience?
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
-            Whether you are a student discovering your first society, preparing for inductions, or
-            an Executive Body coordinating campus-wide events — Campus Connect is built for your
-            community.
-          </p>
+          <div className="grid grid-cols-1 items-end gap-8 border-l-2 border-[#922E32] pl-6 lg:grid-cols-12 lg:pl-8">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[10px] font-semibold tracking-[0.22em] text-[#B83B3B] uppercase">
+                NIT Rourkela · 22.2530° N, 84.9016° E
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold leading-[1.1] tracking-[-0.025em] text-white sm:text-5xl">
+                Every Society. Every Event.
+                <br />
+                One Connected Portal.
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#9CA3AF] sm:text-base">
+                Join clubs through transparent inductions, coordinate member teams without messy
+                group chats, and give SAC institute-wide visibility.
+              </p>
+            </div>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/inductions"
-              className="group inline-flex cursor-pointer items-center gap-2.5 bg-[#922E32] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#B83B3B]"
-            >
-              <span>Explore Inductions</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-            <button
-              type="button"
-              onClick={() => {
-                setInquirySent(false);
-                setDialog('contact');
-              }}
-              className="cursor-pointer border border-white/25 bg-white/5 px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-white hover:bg-white hover:text-[#101116]"
-            >
-              Contact SAC Office
-            </button>
+            <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
+              <Link
+                to="/inductions"
+                className="group inline-flex cursor-pointer items-center gap-2.5 bg-[#922E32] px-7 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:bg-[#B83B3B]"
+              >
+                <span>Explore Inductions</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setInquirySent(false);
+                  setDialog('contact');
+                }}
+                className="cursor-pointer border border-white/25 bg-white/5 px-6 py-3.5 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-white hover:bg-white hover:text-[#101116]"
+              >
+                Contact SAC
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>

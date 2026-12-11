@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
@@ -124,6 +124,11 @@ function getClubMatchedInterests(club: Club, selectedIds: string[]): string[] {
 
 interface ClubFinderDirectoryProps {
   initialCategory?: 'All' | SocietyCategory;
+  externalPreset?: {
+    category: 'All' | SocietyCategory;
+    interest?: string;
+    nonce: number;
+  } | null;
   onApply: (club: Club, induction: InductionCampaign) => void;
   /** Optional cap for compact landing preview when no filter is active */
   defaultLimit?: number;
@@ -131,6 +136,7 @@ interface ClubFinderDirectoryProps {
 
 export function ClubFinderDirectory({
   initialCategory = 'All',
+  externalPreset = null,
   onApply,
   defaultLimit,
 }: ClubFinderDirectoryProps) {
@@ -141,6 +147,14 @@ export function ClubFinderDirectory({
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
   const [query, setQuery] = useState('');
   const [showAllInCompact, setShowAllInCompact] = useState(false);
+
+  useEffect(() => {
+    if (!externalPreset) return;
+    setCategory(externalPreset.category);
+    setSelectedInterests(externalPreset.interest ? [externalPreset.interest] : []);
+    setStatusFilter('ALL');
+    setQuery('');
+  }, [externalPreset]);
 
   const visibleClubs = useMemo(
     () => state.clubs.filter((club) => club.isVisible),
