@@ -1,14 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, KeyRound, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, KeyRound, Lock, RotateCcw, ShieldCheck } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import { getDefaultDashboardRoute } from '../utils/permissions';
 import { Modal } from '../components/Modal';
 import { EASE_EDITORIAL } from '../components/motion';
 
 export function LoginPage() {
-  const { state, loginByEmailOrRoll, loginAsDemoUser } = usePlatform();
+  const { state, loginByEmailOrRoll, loginAsDemoUser, resetDemoData } = usePlatform();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const redirectParam = searchParams.get('redirect');
@@ -210,7 +210,21 @@ export function LoginPage() {
                 Click-to-Fill Demo Accounts
               </h2>
             </div>
-            <KeyRound className="h-5 w-5 text-[#9CA3AF]" />
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  resetDemoData();
+                  setErrorMsg('');
+                }}
+                title="Reset all demo changes back to initial seed data"
+                className="inline-flex cursor-pointer items-center gap-1.5 border border-white/15 bg-white/5 px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.12em] text-[#D1D5DB] uppercase transition-colors hover:border-[#B83B3B] hover:text-white"
+              >
+                <RotateCcw className="h-3 w-3" />
+                <span>Reset Demo</span>
+              </button>
+              <KeyRound className="h-5 w-5 text-[#9CA3AF]" />
+            </div>
           </div>
 
           <p className="mt-3 text-xs leading-relaxed text-[#9CA3AF]">

@@ -2,9 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
+  Brain,
+  Camera,
   Code2,
+  Compass,
   Cpu,
+  Drama,
   HeartHandshake,
+  Layout,
+  MessageSquareText,
   Music,
   Palette,
   Rocket,
@@ -12,6 +18,8 @@ import {
   Search,
   SlidersHorizontal,
   Sparkles,
+  Trophy,
+  Wrench,
   X,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
@@ -30,69 +38,119 @@ interface InterestProfile {
   label: string;
   icon: typeof Cpu;
   keywords: string[];
+  clubIds?: string[];
   categories?: SocietyCategory[];
 }
 
+/**
+ * 15 rich, authentic NIT Rourkela club-mapped interest filters so students can
+ * pinpoint the exact clubs that match their passions and technical/creative work.
+ */
 const INTEREST_PROFILES: InterestProfile[] = [
   {
-    id: 'hardware',
-    label: 'Build & Robotics',
+    id: 'robotics',
+    label: 'Robotics & Drones',
     icon: Cpu,
-    keywords: [
-      'robot',
-      'embedded',
-      'drone',
-      'hardware',
-      'pcb',
-      'circuit',
-      'autonomous',
-      'makerspace',
-      'fabrication',
-      'mechatronics',
-      'electronics',
-      'prototyping',
-    ],
+    keywords: ['robot', 'drone', 'uav', 'autonomous', 'embedded', 'pcb', 'mechatronics', 'rc aircraft', 'aeromodelling'],
+    clubIds: ['club-cyborg', 'club-udaan'],
   },
   {
-    id: 'software',
-    label: 'Code & Software',
+    id: 'coding',
+    label: 'Coding & Open Source',
     icon: Code2,
-    keywords: ['coding', 'code', 'software', 'algorithm', 'hackathon', 'open-source', 'web', 'frontend', 'systems', 'programming'],
+    keywords: ['open-source', 'coding', 'competitive programming', 'algorithm', 'dsa', 'icpc', 'hackathon', 'linux', 'git'],
+    clubIds: ['club-opencode', 'club-aps', 'club-webwiz'],
   },
   {
-    id: 'design',
-    label: 'Design & Media',
-    icon: Palette,
-    keywords: ['design', 'ui/ux', 'photo', 'lens', 'visual', 'film', 'media', 'brand', 'creative', 'prototype'],
-    categories: ['Arts and Photography'],
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    icon: Brain,
+    keywords: ['machine learning', 'deep learning', 'ai', 'nlp', 'llm', 'computer vision', 'kaggle', 'data science', 'neural'],
+    clubIds: ['club-ml4e', 'club-cyborg'],
   },
   {
-    id: 'performing',
-    label: 'Music & Stage',
-    icon: Music,
-    keywords: ['music', 'dance', 'classical', 'acoustic', 'choreography', 'stage', 'concert', 'performance', 'cultural'],
-    categories: ['Cultural'],
+    id: 'web-uiux',
+    label: 'Web, App & UI/UX',
+    icon: Layout,
+    keywords: ['web', 'full-stack', 'frontend', 'ui/ux', 'figma', 'app development', 'portal', 'typescript', '3d modeling'],
+    clubIds: ['club-webwiz', 'club-designtab', 'club-opencode'],
   },
   {
-    id: 'writing',
-    label: 'Writing & Debate',
-    icon: BookOpen,
-    keywords: ['debate', 'literary', 'writing', 'mun', 'journalism', 'editorial', 'poetry', 'speaking', 'quiz'],
-    categories: ['Literary'],
+    id: 'auto-mech',
+    label: 'Automotive & Mechanical',
+    icon: Wrench,
+    keywords: ['automotive', 'formula', 'baja', 'chassis', 'cad', 'solidworks', 'ansys', 'fea', 'mechanical', 'rocketry'],
+    clubIds: ['club-sae', 'club-asme', 'club-udaan'],
+  },
+  {
+    id: 'space-math',
+    label: 'Astronomy & Maths',
+    icon: Compass,
+    keywords: ['astronomy', 'telescope', 'astrophotography', 'space', 'math', 'quant', 'olympiad', 'cryptography', 'puzzles'],
+    clubIds: ['club-astronitr', 'club-axiom'],
   },
   {
     id: 'startups',
-    label: 'Startups & Leadership',
+    label: 'Startups & Entrepreneurship',
     icon: Rocket,
-    keywords: ['entrepreneurship', 'startup', 'venture', 'pitch', 'founder', 'product', 'innovation', 'leadership', 'coordinator'],
-    categories: ['Entrepreneurship'],
+    keywords: ['entrepreneurship', 'startup', 'venture', 'pitch', 'founder', 'business', 'product management', 'incubation'],
+    clubIds: ['club-ecell'],
+  },
+  {
+    id: 'journalism',
+    label: 'Journalism & Writing',
+    icon: BookOpen,
+    keywords: ['journalism', 'media', 'newspaper', 'magazine', 'writing', 'poetry', 'fiction', 'editorial', 'storytelling'],
+    clubIds: ['club-monday-morning', 'club-degree361', 'club-clarion'],
+  },
+  {
+    id: 'debate-quiz',
+    label: 'Debate, MUN & Quizzing',
+    icon: MessageSquareText,
+    keywords: ['debate', 'mun', 'parliamentary', 'public speaking', 'quiz', 'trivia', 'policy', 'geopolitics', 'economics'],
+    clubIds: ['club-clarion', 'club-inquizzitive', 'club-cognizen'],
+  },
+  {
+    id: 'dance-drama',
+    label: 'Dance, Drama & Fashion',
+    icon: Drama,
+    keywords: ['dance', 'choreography', 'drama', 'theatre', 'nukkad', 'acting', 'stage', 'fashion', 'runway', 'styling'],
+    clubIds: ['club-synergy', 'club-pantomime', 'club-mavericks'],
+  },
+  {
+    id: 'fine-arts',
+    label: 'Fine Arts & Illustration',
+    icon: Palette,
+    keywords: ['painting', 'sketch', 'graffiti', 'mural', 'fine arts', 'illustration', 'blender', 'graphic design', 'calligraphy'],
+    clubIds: ['club-chitraang', 'club-designtab', 'club-degree361'],
+  },
+  {
+    id: 'music',
+    label: 'Music, Bands & Production',
+    icon: Music,
+    keywords: ['music', 'rock', 'band', 'acoustic', 'vocal', 'guitar', 'classical', 'raga', 'edm', 'beat', 'fl studio', 'audio'],
+    clubIds: ['club-euphony', 'club-heartbeats', 'club-drillnbass', 'club-ritvic'],
+  },
+  {
+    id: 'photo-film',
+    label: 'Photography & Filmmaking',
+    icon: Camera,
+    keywords: ['photography', 'photo-walk', 'camera', 'film', 'cinema', 'cinematography', 'aftermovie', 'video editing', 'short film'],
+    clubIds: ['club-thirdeye', 'club-cinematics'],
   },
   {
     id: 'outreach',
-    label: 'Community Impact',
+    label: 'Social Welfare & Outreach',
     icon: HeartHandshake,
-    keywords: ['outreach', 'social', 'mentoring', 'teaching', 'sustainability', 'civic', 'volunteer', 'school'],
-    categories: ['Social Outreach'],
+    keywords: ['social', 'welfare', 'outreach', 'teaching', 'mentoring', 'blood donation', 'volunteer', 'community'],
+    clubIds: ['club-aasra'],
+  },
+  {
+    id: 'sports-chess',
+    label: 'Sports, Athletics & Chess',
+    icon: Trophy,
+    keywords: ['chess', 'athletics', 'track', 'basketball', 'football', 'cricket', 'badminton', 'volleyball', 'vriddhi', 'sports'],
+    categories: ['Games and Sports Society'],
   },
 ];
 
@@ -113,9 +171,10 @@ function getClubMatchedInterests(club: Club, selectedIds: string[]): string[] {
   for (const id of selectedIds) {
     const profile = INTEREST_PROFILES.find((p) => p.id === id);
     if (!profile) continue;
+    const idMatch = profile.clubIds?.includes(club.id) ?? false;
     const catMatch = profile.categories?.includes(club.category) ?? false;
     const kwMatch = profile.keywords.some((kw) => haystack.includes(kw));
-    if (catMatch || kwMatch) {
+    if (idMatch || catMatch || kwMatch) {
       matches.push(profile.label);
     }
   }
@@ -233,13 +292,7 @@ export function ClubFinderDirectory({
       ? matchedResults.slice(0, defaultLimit)
       : matchedResults;
 
-  const activeCategories = useMemo(
-    () =>
-      (['All', ...SOCIETY_CATEGORIES] as Array<'All' | SocietyCategory>).filter(
-        (cat) => cat === 'All' || (categoryCounts[cat] ?? 0) > 0
-      ),
-    [categoryCounts]
-  );
+  const societyTabs: Array<'All' | SocietyCategory> = ['All', ...SOCIETY_CATEGORIES];
 
   return (
     <div>
@@ -256,7 +309,7 @@ export function ClubFinderDirectory({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by club name, skill, or interest (e.g., robotics, coding, dance)..."
+                placeholder="Search NITR clubs by name, skill, or work (e.g., Cyborg, Webwiz, Euphony, chess)..."
                 aria-label="Search clubs"
                 className="w-full border border-[#101116]/18 bg-[#F3F4F6]/65 py-2.5 pr-9 pl-10 text-sm text-[#101116] placeholder-[#6B7280] transition-colors focus:border-[#922E32] focus:bg-white focus:outline-none"
               />
@@ -315,12 +368,12 @@ export function ClubFinderDirectory({
             </div>
           </div>
 
-          {/* Row 2: Interest Matcher ("Find the best clubs for you") */}
+          {/* Row 2: Rich Interest Matcher Mapped to Real NIT Rourkela Clubs */}
           <div className="mt-5 border-t border-[#101116]/10 pt-4">
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#101116] uppercase">
                 <Sparkles className="h-3.5 w-3.5 text-[#922E32]" />
-                <span>What excites you? Pick interests to find your best clubs</span>
+                <span>What excites you? Pick interests &amp; club work to find your best fit</span>
               </p>
               {selectedInterests.length > 0 && (
                 <span className="text-[11px] font-medium text-[#922E32]">
@@ -340,7 +393,7 @@ export function ClubFinderDirectory({
                     type="button"
                     whileTap={{ scale: 0.97 }}
                     onClick={() => toggleInterest(interest.id)}
-                    className={`inline-flex cursor-pointer items-center gap-2 border px-3.5 py-2 text-xs font-medium transition-all ${
+                    className={`inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-all ${
                       active
                         ? 'border-[#922E32] bg-[#922E32] text-white shadow-sm'
                         : 'border-[#101116]/15 bg-[#F9FAFB] text-[#1F2937] hover:border-[#922E32]/60 hover:bg-white'
@@ -356,19 +409,19 @@ export function ClubFinderDirectory({
             </div>
           </div>
 
-          {/* Row 3: Society / Category Pills */}
+          {/* Row 3: Exact 4 Official NIT Rourkela SAC Societies */}
           <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#101116]/10 pt-4">
             <span className="mr-1 text-[10px] font-semibold tracking-[0.16em] text-[#6B7280] uppercase">
-              Society:
+              SAC Society:
             </span>
-            {activeCategories.map((cat) => {
+            {societyTabs.map((cat) => {
               const active = category === cat;
               return (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`cursor-pointer border px-3 py-1.5 text-xs font-medium transition-all ${
+                  className={`cursor-pointer border px-3.5 py-1.5 text-xs font-medium transition-all ${
                     active
                       ? 'border-[#101116] bg-[#101116] text-white'
                       : 'border-[#101116]/15 bg-white text-[#374151] hover:border-[#922E32]'
@@ -400,8 +453,8 @@ export function ClubFinderDirectory({
           ) : (
             <>
               Showing <strong className="text-[#101116]">{displayedResults.length}</strong> of{' '}
-              <strong className="text-[#101116]">{matchedResults.length}</strong> recognized clubs
-              (alphabetical neutral order · equal visibility)
+              <strong className="text-[#101116]">{matchedResults.length}</strong> NIT Rourkela SAC
+              clubs (alphabetical neutral order · equal visibility)
             </>
           )}
         </span>

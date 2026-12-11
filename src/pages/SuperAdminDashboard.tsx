@@ -14,19 +14,16 @@ import { AccessDenied } from '../components/AccessDenied';
 import { DashboardShell, type SidebarNavItem } from '../components/DashboardShell';
 import { StatusBadge } from '../components/StatusBadge';
 import { usePlatform } from '../context/PlatformContext';
-import type { ClubRole, InductionOpenStatus, PlatformRole, SocietyCategory } from '../types/platform';
+import {
+  SOCIETY_CATEGORIES,
+  type ClubRole,
+  type InductionOpenStatus,
+  type PlatformRole,
+  type SocietyCategory,
+} from '../types/platform';
 import { canAccessSuperAdmin, formatTimeAgo } from '../utils/permissions';
 
-const CATEGORIES: SocietyCategory[] = [
-  'Technical',
-  'Cultural',
-  'Literary',
-  'Sports',
-  'Entrepreneurship',
-  'Social Outreach',
-  'Arts and Photography',
-  'Other Societies',
-];
+const CATEGORIES: SocietyCategory[] = [...SOCIETY_CATEGORIES];
 
 export function SuperAdminDashboard() {
   const {
@@ -52,7 +49,7 @@ export function SuperAdminDashboard() {
 
   // Create club form
   const [newClubName, setNewClubName] = useState('');
-  const [newClubCategory, setNewClubCategory] = useState<SocietyCategory>('Technical');
+  const [newClubCategory, setNewClubCategory] = useState<SocietyCategory>('Technical Society');
   const [newClubIntro, setNewClubIntro] = useState('');
   const [newClubVenue, setNewClubVenue] = useState('SAC Innovation Wing');
   const [newClubEmail, setNewClubEmail] = useState('');
@@ -185,16 +182,16 @@ export function SuperAdminDashboard() {
                 SAC Dashboard
               </Link>
               <Link
-                to="/dashboard/president/club-robotics"
+                to="/dashboard/president/club-cyborg"
                 className="border border-[#101116] px-4 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#101116] uppercase hover:bg-[#101116] hover:text-white"
               >
-                President Console (Robotics)
+                President Console (Cyborg)
               </Link>
               <Link
-                to="/dashboard/eb/club-robotics"
+                to="/dashboard/eb/club-cyborg"
                 className="border border-[#101116] px-4 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#101116] uppercase hover:bg-[#101116] hover:text-white"
               >
-                EB Dashboard (Robotics)
+                EB Dashboard (Cyborg)
               </Link>
               <Link
                 to="/dashboard/student"

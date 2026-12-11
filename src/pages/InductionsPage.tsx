@@ -9,19 +9,16 @@ import { InductionApplyModal } from '../components/InductionApplyModal';
 import { REVEAL_TRANSITION } from '../components/motion';
 import { DarkStatusBadge } from '../components/StatusBadge';
 import { usePlatform } from '../context/PlatformContext';
-import type { Club, InductionCampaign, InductionOpenStatus, SocietyCategory } from '../types/platform';
+import {
+  SOCIETY_CATEGORIES,
+  type Club,
+  type InductionCampaign,
+  type InductionOpenStatus,
+  type SocietyCategory,
+} from '../types/platform';
 import { formatIsoDate, getUserClubRole } from '../utils/permissions';
 
-const CATEGORIES: Array<'All' | SocietyCategory> = [
-  'All',
-  'Technical',
-  'Cultural',
-  'Literary',
-  'Sports',
-  'Entrepreneurship',
-  'Social Outreach',
-  'Arts and Photography',
-];
+const CATEGORIES: Array<'All' | SocietyCategory> = ['All', ...SOCIETY_CATEGORIES];
 
 export function InductionsPage() {
   const { state, currentUser } = usePlatform();

@@ -33,7 +33,7 @@ import {
   canManageClubAsPresident,
 } from '../utils/permissions';
 
-const STORAGE_KEY = 'campus_connect_nitr_state_v1';
+const STORAGE_KEY = 'campus_connect_nitr_state_v2';
 
 export interface ActionResult {
   ok: boolean;
@@ -1278,7 +1278,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
         achievements: ['Newly Chartered Campus Connect Club'],
         notableEvents: ['Inaugural Orientation Session'],
         instagramUrl: 'https://instagram.com/campusconnect_nitr_demo',
-        websiteUrl: `https://campusconnect.example.edu/clubs/${slug}`,
+        websiteUrl: 'https://sac.nitrkl.ac.in/',
         meetingVenue: payload.meetingVenue.trim() || 'Student Activity Centre',
         contactEmail: payload.contactEmail.trim() || `${slug}@nitrkl-demo.ac.in`,
         inductionStatus: payload.inductionStatus,

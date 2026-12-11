@@ -8,20 +8,11 @@ import { Footer } from '../components/Footer';
 import { REVEAL_TRANSITION } from '../components/motion';
 import { StatusBadge } from '../components/StatusBadge';
 import { usePlatform } from '../context/PlatformContext';
-import type { PlatformEvent, SocietyCategory } from '../types/platform';
+import { SOCIETY_CATEGORIES, type PlatformEvent, type SocietyCategory } from '../types/platform';
 import { formatIsoDate, getEventLifecycle } from '../utils/permissions';
 
 const LIFECYCLES = ['All', 'Upcoming', 'Ongoing', 'Completed'] as const;
-const CATEGORIES: Array<'All' | SocietyCategory> = [
-  'All',
-  'Technical',
-  'Cultural',
-  'Literary',
-  'Sports',
-  'Entrepreneurship',
-  'Social Outreach',
-  'Arts and Photography',
-];
+const CATEGORIES: Array<'All' | SocietyCategory> = ['All', ...SOCIETY_CATEGORIES];
 
 export function EventsPage() {
   const { state, currentUser } = usePlatform();

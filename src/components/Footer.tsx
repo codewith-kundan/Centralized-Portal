@@ -237,7 +237,7 @@ export function Footer() {
         open={dialog === 'contact'}
         onClose={() => setDialog(null)}
         title="Contact Student Activity Centre"
-        subtitle="Placeholder inquiry interface for clubs, Executive Bodies, and students"
+        subtitle="Inquiry interface for NIT Rourkela clubs, Executive Bodies, and students"
         badge="Campus Connect • SAC Desk"
         theme="dark"
         maxWidth="md"
@@ -342,7 +342,7 @@ export function Footer() {
       <Modal
         open={dialog === 'privacy'}
         onClose={() => setDialog(null)}
-        title="Privacy Policy (Placeholder)"
+        title="Privacy Policy"
         badge="Campus Connect Governance"
         theme="dark"
         maxWidth="md"
@@ -362,7 +362,7 @@ export function Footer() {
       <Modal
         open={dialog === 'terms'}
         onClose={() => setDialog(null)}
-        title="Terms and Conditions (Placeholder)"
+        title="Terms and Conditions"
         badge="Campus Connect Governance"
         theme="dark"
         maxWidth="md"

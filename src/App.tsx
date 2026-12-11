@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { PlatformProvider } from './context/PlatformContext';
 import { AnnouncementsPage } from './pages/AnnouncementsPage';
 import { ClubEbDashboard } from './pages/ClubEbDashboard';
@@ -14,11 +15,20 @@ import { SacAdminDashboard } from './pages/SacAdminDashboard';
 import { StudentDashboard } from './pages/StudentDashboard';
 import { SuperAdminDashboard } from './pages/SuperAdminDashboard';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <PlatformProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             {/* Public Routes (No Login Required) */}
             <Route path="/" element={<LandingPage />} />

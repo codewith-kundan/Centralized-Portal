@@ -13,24 +13,16 @@ export type ClubEmblemKind =
   | 'design';
 
 export type SocietyCategory =
-  | 'Technical'
-  | 'Cultural'
-  | 'Literary'
-  | 'Sports'
-  | 'Entrepreneurship'
-  | 'Social Outreach'
-  | 'Arts and Photography'
-  | 'Other Societies';
+  | 'Technical Society'
+  | 'Literary and Cultural Society'
+  | 'Film and Music Society'
+  | 'Games and Sports Society';
 
 export const SOCIETY_CATEGORIES: readonly SocietyCategory[] = [
-  'Technical',
-  'Cultural',
-  'Literary',
-  'Sports',
-  'Entrepreneurship',
-  'Social Outreach',
-  'Arts and Photography',
-  'Other Societies',
+  'Technical Society',
+  'Literary and Cultural Society',
+  'Film and Music Society',
+  'Games and Sports Society',
 ];
 
 export type PlatformRole = 'student' | 'sac_admin' | 'super_admin';
