@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-charcoal: #101116;
+  --color-charcoal-elevated: #171921;
+  --color-burgundy: #922E32;
+  --color-red-accent: #B83B3B;
+  --color-light-grey: #F3F4F6;
+  --color-muted-grey: #9CA3AF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #101116;
+    color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Offset anchor scroll targets for fixed navbar */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 76px;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101116;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2e3a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #922E32;
+}
+
+/* Respect user reduced motion preference for CSS smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
